@@ -135,6 +135,7 @@
   function cancel() { if (timer !== null) { clearTimeout(timer); timer = null; } }
   document.addEventListener("visibilitychange", function () { if (document.hidden) { cancel(); } });
   window.addEventListener("pagehide", cancel);
+  window.addEventListener("blur", cancel);
 
   function setStatus(text) {
     var out = document.getElementById("copied");
