@@ -84,7 +84,16 @@
     <p class="fine" id="copied" role="status"></p>
   </section>
 
-  <!-- No valid link (guess: wording not in the mockup). -->
+  <!-- No # part at all: reload, discarded tab, in-app browser handoff (guess: wording not in the mockup). -->
+  <section id="reopen" hidden>
+    <h1>Open the link from your message again</h1>
+    <p>Go back to the message with your invite and tap the link again.</p>
+    <h2>Do not have the app yet?</h2>
+    <a class="btn" href="https://apps.apple.com/app/id6825362332">Download on the App Store</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=ace.developer.khaanakya">Get it on Google Play</a>
+  </section>
+
+  <!-- A # part of the wrong shape (guess: wording not in the mockup). -->
   <section id="invalid" hidden>
     <h1>This invite link does not work</h1>
     <p>Ask the person who invited you to send a new link, then open it on the phone that has KhaanaKya.</p>
@@ -100,19 +109,20 @@
   // The invite token lives only in this variable. It is never put in a URL we
   // request, a query string, a cookie, storage, or any network request.
   var token = null;
-  var m = /^#([A-Za-z0-9_-]{43})$/.exec(location.hash);
+  var rawHash = location.hash;
+  var m = /^#([A-Za-z0-9_-]{43})$/.exec(rawHash);
   if (m) { token = m[1]; }
   // Remove the fragment from the address bar and history either way.
   try { history.replaceState(null, "", location.pathname); } catch (e) {}
 
   function show(id) {
-    var ids = ["nojs", "invite", "failed", "invalid"];
+    var ids = ["nojs", "invite", "failed", "reopen", "invalid"];
     for (var i = 0; i < ids.length; i++) {
       document.getElementById(ids[i]).hidden = ids[i] !== id;
     }
   }
 
-  if (token === null) { show("invalid"); return; }
+  if (token === null) { show(rawHash === "" ? "reopen" : "invalid"); return; }
   show("invite");
 
   var timer = null;
