@@ -31,6 +31,7 @@
   }
   main { width: 100%; max-width: 440px; padding: 40px 16px 48px; }
   .mark { font: italic 700 24px/1 Georgia, serif; color: var(--deep-maroon); margin: 0 0 28px; }
+  h1:focus { outline: none; }
   h1 { font: 700 30px/1.15 Georgia, serif; color: var(--deep-maroon); margin: 0 0 14px; }
   h2 { font: 700 19px/1.2 Georgia, serif; color: var(--deep-maroon); margin: 32px 0 12px; }
   p { margin: 0 0 14px; color: var(--ink-muted); }
@@ -56,7 +57,7 @@
 
   <!-- Shown without JavaScript, until the script takes over. -->
   <section id="nojs">
-    <h1>You have been invited to a kitchen</h1>
+    <h1 tabindex="-1">You have been invited to a kitchen</h1>
     <p>Open this link on the phone that has KhaanaKya.</p>
     <h2>Do not have the app yet?</h2>
     <a class="btn" href="https://apps.apple.com/app/id6825362332">Download on the App Store</a>
@@ -64,8 +65,8 @@
   </section>
 
   <!-- 7a -->
-  <section id="invite" hidden aria-live="polite">
-    <h1>You have been invited to a kitchen</h1>
+  <section id="invite" hidden>
+    <h1 tabindex="-1">You have been invited to a kitchen</h1>
     <p>Someone invited you to share their meal planning on KhaanaKya. Open the app to see who and join.</p>
     <button type="button" class="btn primary" id="open1" style="margin-top:22px">Open in KhaanaKya</button>
     <h2>Do not have the app yet?</h2>
@@ -75,8 +76,8 @@
   </section>
 
   <!-- 7b -->
-  <section id="failed" hidden aria-live="polite">
-    <h1>KhaanaKya did not open</h1>
+  <section id="failed" hidden>
+    <h1 tabindex="-1">KhaanaKya did not open</h1>
     <p>It may not be installed on this phone yet. Install it, then tap the link you were sent again.</p>
     <a class="btn" href="https://apps.apple.com/app/id6825362332">Download on the App Store</a>
     <a class="btn" href="https://play.google.com/store/apps/details?id=ace.developer.khaanakya">Get it on Google Play</a>
@@ -92,7 +93,7 @@
 
   <!-- No # part at all: reload, discarded tab, in-app browser handoff (guess: wording not in the mockup). -->
   <section id="reopen" hidden>
-    <h1>Open the link from your message again</h1>
+    <h1 tabindex="-1">Open the link from your message again</h1>
     <p>Go back to the message with your invite and tap the link again.</p>
     <h2>Do not have the app yet?</h2>
     <a class="btn" href="https://apps.apple.com/app/id6825362332">Download on the App Store</a>
@@ -101,7 +102,7 @@
 
   <!-- A # part of the wrong shape (guess: wording not in the mockup). -->
   <section id="invalid" hidden>
-    <h1>This invite link does not work</h1>
+    <h1 tabindex="-1">This invite link does not work</h1>
     <p>Ask the person who invited you to send a new link, then open it on the phone that has KhaanaKya.</p>
     <h2>Do not have the app yet?</h2>
     <a class="btn" href="https://apps.apple.com/app/id6825362332">Download on the App Store</a>
@@ -121,11 +122,15 @@
   // Remove the fragment from the address bar and history either way.
   try { history.replaceState(null, "", location.pathname); } catch (e) {}
 
+  var first = true;
   function show(id) {
     var ids = ["nojs", "invite", "failed", "reopen", "invalid"];
     for (var i = 0; i < ids.length; i++) {
       document.getElementById(ids[i]).hidden = ids[i] !== id;
     }
+    // Move focus to the new heading on a state change (not on first load).
+    if (!first) { document.getElementById(id).getElementsByTagName("h1")[0].focus(); }
+    first = false;
   }
 
   if (token === null) { show(rawHash === "" ? "reopen" : "invalid"); return; }
