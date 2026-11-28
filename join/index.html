@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Join a KhaanaKya kitchen</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+  :root {
+    --paper: #FDFBF7; --ink: #1F1B18; --ink-muted: #554242; --rule: #DBC0C0;
+    --maroon: #6E1A24; --deep-maroon: #500211; --saffron: #7A4000; --on-maroon: #FFFFFF;
+    --card: #FBF4EF; --card-border: #E6D6CF;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1A1514; --ink: #F3EAE6; --ink-muted: #CDBDB8; --rule: #4A3A38;
+      --maroon: #F0B4B8; --deep-maroon: #FFDADA; --saffron: #F2B466; --on-maroon: #3B0A12;
+      --card: #251D1C; --card-border: #3D2F2D;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start;
+    background: var(--paper); color: var(--ink);
+    font: 18px/1.55 Georgia, "Times New Roman", serif; -webkit-font-smoothing: antialiased;
+  }
+  main { width: 100%; max-width: 440px; padding: 40px 16px 48px; }
+  .mark { font: italic 700 24px/1 Georgia, serif; color: var(--deep-maroon); margin: 0 0 28px; }
+  h1 { font: 700 30px/1.15 Georgia, serif; color: var(--deep-maroon); margin: 0 0 14px; }
+  h2 { font: 700 19px/1.2 Georgia, serif; color: var(--deep-maroon); margin: 32px 0 12px; }
+  p { margin: 0 0 14px; color: var(--ink-muted); }
+  .btn {
+    display: block; width: 100%; margin: 0 0 12px; padding: 14px 20px; min-height: 48px;
+    border-radius: 12px; border: 2px solid var(--maroon); background: transparent; color: var(--maroon);
+    font: 700 17px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-align: center; text-decoration: none; cursor: pointer;
+  }
+  .btn.primary { background: var(--maroon); color: var(--on-maroon); }
+  .btn:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+  .fine, .note { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink-muted); }
+  .note { background: var(--card); border: 1px solid var(--card-border); border-radius: 8px; padding: 12px 14px; margin: 16px 0 6px; }
+  [hidden] { display: none !important; }
+  @media (min-width: 700px) { main { padding-top: 96px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="mark">KhaanaKya</p>
+
+  <!-- Shown without JavaScript, until the script takes over. -->
+  <section id="nojs">
+    <h1>You have been invited to a kitchen</h1>
+    <p>Open this link on the phone that has KhaanaKya.</p>
+    <h2>Do not have the app yet?</h2>
+    <a class="btn" href="https://apps.apple.com/app/id6825362332">Download on the App Store</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=ace.developer.khaanakya">Get it on Google Play</a>
+  </section>
+
+  <!-- 7a -->
+  <section id="invite" hidden aria-live="polite">
+    <h1>You have been invited to a kitchen</h1>
+    <p>Someone invited you to share their meal planning on KhaanaKya. Open the app to see who and join.</p>
+    <button type="button" class="btn primary" id="open1" style="margin-top:22px">Open in KhaanaKya</button>
+    <h2>Do not have the app yet?</h2>
+    <a class="btn" href="https://apps.apple.com/app/id6825362332">Download on the App Store</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=ace.developer.khaanakya">Get it on Google Play</a>
+    <p class="fine">After installing, come back to this message and tap the link again.</p>
+  </section>
+
+  <!-- 7b -->
+  <section id="failed" hidden aria-live="polite">
+    <h1>KhaanaKya did not open</h1>
+    <p>It may not be installed on this phone yet. Install it, then tap the link you were sent again.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6825362332">Download on the App Store</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=ace.developer.khaanakya">Get it on Google Play</a>
+    <p class="note">Already installed? Try again, or copy the link and paste it in KhaanaKya under Settings &gt; Profile &gt; Join with a link.</p>
+    <button type="button" class="btn primary" id="open2" style="margin-top:18px">Open in KhaanaKya</button>
+    <button type="button" class="btn" id="copy">Copy link</button>
+    <p class="fine" id="copied" role="status"></p>
+  </section>
+
+  <!-- No valid link (guess: wording not in the mockup). -->
+  <section id="invalid" hidden>
+    <h1>This invite link does not work</h1>
+    <p>Ask the person who invited you to send a new link, then open it on the phone that has KhaanaKya.</p>
+    <h2>Do not have the app yet?</h2>
+    <a class="btn" href="https://apps.apple.com/app/id6825362332">Download on the App Store</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=ace.developer.khaanakya">Get it on Google Play</a>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  // The invite token lives only in this variable. It is never put in a URL we
+  // request, a query string, a cookie, storage, or any network request.
+  var token = null;
+  var m = /^#([A-Za-z0-9_-]{43})$/.exec(location.hash);
+  if (m) { token = m[1]; }
+  // Remove the fragment from the address bar and history either way.
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+
+  function show(id) {
+    var ids = ["nojs", "invite", "failed", "invalid"];
+    for (var i = 0; i < ids.length; i++) {
+      document.getElementById(ids[i]).hidden = ids[i] !== id;
+    }
+  }
+
+  if (token === null) { show("invalid"); return; }
+  show("invite");
+
+  var timer = null;
+  function cancel() { if (timer !== null) { clearTimeout(timer); timer = null; } }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { cancel(); } });
+  window.addEventListener("pagehide", cancel);
+
+  function openApp() {
+    cancel();
+    timer = setTimeout(function () {
+      timer = null;
+      if (!document.hidden) { show("failed"); }
+    }, 1500);
+    location.href = "khaanakya://join#" + token;
+  }
+  document.getElementById("open1").addEventListener("click", openApp);
+  document.getElementById("open2").addEventListener("click", openApp);
+
+  // Copy goes to the clipboard on this phone only; nothing is sent anywhere.
+  document.getElementById("copy").addEventListener("click", function () {
+    var link = "https://khaanakya.acedeveloper.in/join#" + token;
+    var out = document.getElementById("copied");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(
+        function () { out.textContent = "Link copied."; },
+        function () { out.textContent = "Could not copy the link."; }
+      );
+    } else {
+      out.textContent = "Could not copy the link.";
+    }
+  });
+})();
+</script>
+</body>
+</html>
